@@ -233,7 +233,7 @@ h3 { font-family: var(--f-hero); font-stretch: 105%; font-size: clamp(22px, 2.2v
 }
 .car::-webkit-scrollbar { display: none; }
 .car:focus-visible .use-media { box-shadow: 0 0 0 2px var(--signal); }
-.use { flex: 0 0 clamp(272px, 30vw, 364px); scroll-snap-align: start; display: grid; gap: 18px; align-content: start; }
+.use { flex: 0 0 clamp(312px, 30vw, 364px); scroll-snap-align: start; display: grid; gap: 18px; align-content: start; }
 .use-media {
   /* The inner corner is the iPhone's own proportion (13.5 % of the width): the app's captures inside
      sit concentric with it (the search field's end collided with a rounder corner). */
@@ -785,36 +785,59 @@ p, li, summary { text-wrap: pretty; }
 .open .pillar-copy { gap: 16px; }
 .open .pillar-copy > p:not(.label):not(.footnote), .open .plain-list { color: color-mix(in srgb, var(--ink) 82%, transparent); font-size: 18px; line-height: 1.5; max-width: 30em; }
 .open .pillar-stage { min-height: 0; }
-.open .pair { display: flex; justify-content: center; align-items: center; gap: var(--media-gap); }
-/* The pair fills its column: the card takes what the phone leaves. The phone's border is a shadow, so it needs its own room. */
-.open .pair > * { flex: none; }
-.open .pair > .card-slot, .open .pair > .detail { flex: 1 1 0; width: auto; min-width: 0; }
 .open .phone-slot { margin: 0 calc(var(--w) * .024 + 1.5px); }
-.open .card-slot, .open .detail { width: min(var(--card-w), 100%); margin: 0; }
-.open .detail { padding: 18px; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
-.open .detail .player-row { flex-wrap: nowrap; gap: 10px; }
-.open .detail .clock { font-size: 24px; }
-.open .detail .record-more { padding: 0 14px; font-size: 14px; white-space: nowrap; min-height: 40px; }
-@container (max-width: 303px) {
-  .open .detail .player-row { gap: 8px; }
-  .open .detail .clock { font-size: 21px; }
-  .open .detail .record-more { padding: 0 11px; font-size: 13px; gap: 4px; }
-}
 .open .plain-list { max-width: none; grid-template-columns: 1fr 1fr; gap: 14px var(--media-gap); padding-top: .55em; }
 .open .faq { padding-top: 0; }
 #faq { min-height: 60svh; }
 @media (max-width: 1100px) {
   .open .pillar { grid-template-columns: 1fr; gap: 36px; }
-  .open .pair { justify-content: flex-start; }
-  .open .pair > .card-slot, .open .pair > .detail { flex: 0 1 var(--card-w); }
   .open .pillar-stage { justify-items: start; }
 }
 @media (max-width: 720px) {
   .open .pillar { gap: 28px; }
-  .open .pair { flex-direction: column; align-items: center; gap: 28px; }
-  .open .pair > .card-slot, .open .pair > .detail { flex: none; width: min(var(--card-w), 100%); }
   .open .pillar-stage { justify-items: center; }
   .open .plain-list { grid-template-columns: 1fr; }
+}
+/* The row: the heading and arrows on the page's line, the cards running off the right edge. */
+.uses-band { padding: 0; margin-bottom: var(--space); }
+#why { margin-bottom: calc(var(--space) * .8); }
+.row-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
+.row-head, .car-foot { max-width: calc(var(--page) + 2 * var(--gutter)); padding: 0 var(--gutter); }
+.row-head h2 { font-size: clamp(34px, 3.8vw, 48px); }
+.use-copy h3 { font-size: 22px; }
+.use-copy p:not(.label) { font-size: 17px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 82%, transparent); }
+/* The memo card: the detail fills the frame like any other capture. */
+.use-media > .detail { width: auto; padding: 22px 20px; gap: 16px; align-content: center; grid-template-columns: minmax(0, 1fr); box-shadow: none; overflow: hidden; container-type: inline-size; }
+.use-media .player-row { flex-wrap: nowrap; gap: 10px; }
+.use-media .clock { font-size: 24px; }
+.use-media .record-more { padding: 0 14px; font-size: 14px; white-space: nowrap; min-height: 40px; }
+@container (max-width: 303px) {
+  .use-media .player-row { gap: 8px; }
+  .use-media .clock { font-size: 21px; }
+  .use-media .record-more { padding: 0 11px; font-size: 13px; gap: 4px; }
+}
+/* A narrow card: the red button keeps its mark and drops its words; the transcript is a size smaller. */
+@container (max-width: 256px) {
+  .use-media .record-more { width: 40px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .use-media .karaoke { font-size: 15.5px; line-height: 1.5; }
+}
+/* The whiteboard fills the card, the comment lies over its lower edge. */
+.use-media > .vig-thread { padding: 0; align-content: stretch; grid-template-rows: minmax(0, 1fr); }
+.use-media .vig-thread .photo.small { height: auto; border-radius: 0; }
+.use-media .vig-thread .comment-in { position: absolute; left: 14px; right: 14px; bottom: 14px; margin: 0; }
+.use-media .vig-thread .comment-in::before { display: none; }
+/* Three phones, one size, on one line. */
+.thirds { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; }
+.third { --w: min(300px, 25vw); display: grid; gap: 36px; align-content: start; justify-items: center; }
+.thirds .phone-slot { --w: min(300px, 25vw); }
+.third-copy { display: grid; gap: 12px; width: calc(var(--w) * 1.048 + 3px); }
+.thirds h2 { font-size: clamp(26px, 2.6vw, 34px); }
+.third-copy p { font-size: 18px; line-height: 1.5; color: color-mix(in srgb, var(--ink) 82%, transparent); }
+@media (max-width: 720px) {
+  .thirds { grid-template-columns: minmax(0, 1fr); gap: 72px; }
+  .third, .thirds .phone-slot { --w: min(300px, 76vw); }
+  .third { gap: 28px; }
+  .third-copy { width: 100%; }
 }
 /* Tall enough to bring the night in before the footer's light text. */
 .get { min-height: 64svh; display: grid; align-content: end; }

@@ -39,6 +39,7 @@
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#why">Why</a>
+      <a href="#uses">Uses</a>
       <a href="#features">Features</a>
       <a href="#privacy">Privacy</a>
       <a href="#price">Price</a>
@@ -57,6 +58,7 @@
   </div>
   <div class="sheet glass" id="sheet" hidden>
     <a href="#why">Why</a>
+    <a href="#uses">Uses</a>
     <a href="#features">Features</a>
     <a href="#privacy">Privacy</a>
     <a href="#price">Price</a>
@@ -92,72 +94,161 @@
   </div>
 </section>
 
-<!-- MARK: Features -->
+<!-- MARK: What it's for: one row of cards, each a real use, each shown once -->
+<section class="band uses-band" id="uses" data-sky="dawn">
+  <div class="page row-head reveal">
+    <h2>What it’s for</h2>
+    <div class="car-arrows">
+      <button class="car-btn" data-car="-1" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="car-btn" data-car="1" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="car reveal" id="usesGrid" tabindex="0" role="region" aria-roledescription="carousel" aria-label="What it’s for">
+    <article class="use">
+      <div class="use-media" data-demo="city">
+        <div class="vig vig-photo">
+          <div class="photo" data-photo="city"></div>
+          <div class="place-chip glass-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0112 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span data-type="Kōenji, Tokyo"></span></div>
+        </div>
+      </div>
+      <div class="use-copy">
+        <h3>A street</h3>
+        <p>Kapcha names the place where you took the photo. It also reads the signs.</p>
+      </div>
+    </article>
+
+    <article class="use">
+      <div class="use-media"><figure class="slot" data-slot="s10-note.mp4" data-label="Tap Note, type, close"></figure></div>
+      <div class="use-copy">
+        <h3>A note</h3>
+        <p>Tap Note and type. Closing the note saves it.</p>
+      </div>
+    </article>
+
+    <article class="use">
+      <div class="use-media">
+        <!-- data-cues: each word of the clip's transcript with its start time in seconds. -->
+        <div class="vig vig-photo vig-video" data-cues="0.16 We|0.34 need|0.52 to|0.76 connect|1.00 to|2.92 TP8,|4.00 TP7|6.70 and|8.02 TP2|10.24 and|10.54 TP1.|11.68 So|11.98 test,|13.78 reset,|14.98 ground|15.30 and|15.58 VCC.">
+          <figure class="slot" data-slot="v1-repair.mp4" data-label="Explaining a circuit board repair on video"></figure>
+          <p class="video-words glass-dark karaoke" aria-hidden="true"></p>
+        </div>
+      </div>
+      <div class="use-copy">
+        <h3>A repair</h3>
+        <p>Film it while you explain what you’re doing. The words are searchable later.</p>
+      </div>
+    </article>
+
+    <article class="use">
+      <div class="use-media"><figure class="slot" data-slot="s05-share.mp4" data-label="Sharing a page from Safari to Kapcha"></figure></div>
+      <div class="use-copy">
+        <h3>A web page</h3>
+        <p>Share it from Safari. Kapcha keeps the text in case the page disappears.</p>
+      </div>
+    </article>
+
+    <article class="use">
+      <div class="use-media" data-demo="board">
+        <div class="vig vig-thread">
+          <div class="photo small" data-photo="board"></div>
+          <div class="comment-in" data-comment><p class="label">Voice comment · 3:10</p><p class="q">“…just use a good old voice recorder and transcribe locally…”</p></div>
+        </div>
+      </div>
+      <div class="use-copy">
+        <h3>A whiteboard</h3>
+        <p>Take a photo of the board. Then add a voice memo about what it meant.</p>
+      </div>
+    </article>
+
+    <article class="use">
+      <div class="use-media"><figure class="slot" data-slot="s07-poster.mp4" data-label="Finding a poster by a word on it"></figure></div>
+      <div class="use-copy">
+        <h3>A poster</h3>
+        <p>Take a photo of it. You can find it later by a word on the poster.</p>
+      </div>
+    </article>
+
+    <article class="use">
+      <div class="use-media">
+    <div class="detail" data-demo="transcript">
+      <div class="bars tall" data-bars="7" data-peaks="memo" data-h="64" data-seekable aria-label="Waveform: tap to move the place"></div>
+      <div class="player-row">
+        <button class="play big" type="button" data-play aria-label="Play"></button>
+        <span class="hero-num clock" data-clock>0:00</span><span class="label" data-total>0:16</span>
+        <span class="record-more"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>Record more</span>
+      </div>
+      <p class="karaoke" data-karaoke></p>
+      <p class="label detail-foot">Voice · 16:27</p>
+      <span class="tap-dot" data-tapdot aria-hidden="true"></span>
+    </div>
+      </div>
+      <div class="use-copy">
+        <h3>A voice memo</h3>
+        <p>Tap a word to play the memo from there. You can try it on this one.</p>
+      </div>
+    </article>
+
+    <article class="use">
+      <div class="use-media"><figure class="slot" data-slot="s09-pdf.mp4" data-label="Finding a word in a PDF and opening its page"></figure></div>
+      <div class="use-copy">
+        <h3>A PDF</h3>
+        <p>Share it to Kapcha. Search opens it at the right page.</p>
+      </div>
+    </article>
+
+    <article class="use">
+      <div class="use-media"><figure class="slot" data-slot="d04-siri.mp4" data-label="“Add to Kapcha” through Siri"></figure></div>
+      <div class="use-copy">
+        <h3>With Siri</h3>
+        <p>Say “Add to Kapcha”. Siri asks for the note.</p>
+      </div>
+    </article>
+
+    <article class="use">
+      <div class="use-media"><figure class="slot" data-slot="s11-tag.png" data-label="Everything under one tag"></figure></div>
+      <div class="use-copy">
+        <h3>A project</h3>
+        <p>Give the memos about it a tag. Tap the tag to see them together.</p>
+      </div>
+    </article>
+  </div>
+  <div class="page car-foot"><div class="car-progress" aria-hidden="true"><i data-car-fill></i></div></div>
+</section>
+
+<!-- MARK: Features: three phones, one size -->
 <section class="band" id="features" data-sky="day">
   <div class="page open">
-
-    <div class="pillar reveal">
-      <div class="pillar-copy">
-        <h2>Voice memos</h2>
-        <p>Hold the Action Button and talk. Your iPhone writes the transcript while you speak. Tap a word to play the memo from there.</p>
-      </div>
-      <div class="pillar-stage pair">
-        <div class="detail" data-demo="transcript">
-          <div class="bars tall" data-bars="7" data-peaks="memo" data-h="64" data-seekable aria-label="Waveform: tap to move the place"></div>
-          <div class="player-row">
-            <button class="play big" type="button" data-play aria-label="Play"></button>
-            <span class="hero-num clock" data-clock>0:00</span><span class="label" data-total>0:16</span>
-            <span class="record-more"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>Record more</span>
-          </div>
-          <p class="karaoke" data-karaoke></p>
-          <p class="label detail-foot">Voice · 16:27</p>
-          <span class="tap-dot" data-tapdot aria-hidden="true"></span>
-        </div>
+    <div class="thirds reveal">
+      <div class="third">
         <figure class="slot phone-slot pro-max" data-slot="d01-action-button.mp4" data-label="Holding the Action Button on the Lock Screen"></figure>
+        <div class="third-copy">
+          <h2>Voice memos</h2>
+          <p>Hold the Action Button and talk. Your iPhone writes the transcript while you speak.</p>
+        </div>
       </div>
-    </div>
-
-    <div class="pillar reveal">
-      <div class="pillar-copy">
-        <h2>Comments</h2>
-        <p>You can comment on any entry with text, a photo or a voice memo. I use it for <a href="https://podcasts.apple.com/podcast/id1604218333?i=1000806568682" rel="noopener">podcasts</a>.</p>
-      </div>
-      <div class="pillar-stage">
+      <div class="third">
         <figure class="slot phone-slot pro-max" data-slot="s04-thread.png" data-label="A voice comment under a podcast episode"></figure>
+        <div class="third-copy">
+          <h2>Comments</h2>
+          <p>You can comment on any entry with text, a photo or a voice memo. I use it for <a href="https://podcasts.apple.com/podcast/id1604218333?i=1000806568682" rel="noopener">podcasts</a>.</p>
+        </div>
       </div>
-    </div>
-
-    <div class="pillar reveal">
-      <div class="pillar-copy">
-        <h2>Search</h2>
-        <p>Kapcha searches your notes and transcripts. It also reads the text in photos and PDFs. It works in English and Japanese.</p>
-      </div>
-      <div class="pillar-stage pair">
-        <figure class="slot card-slot" data-slot="s07-poster.mp4" data-label="Searching for a word on a poster"></figure>
+      <div class="third">
         <figure class="slot phone-slot" data-slot="s03-search.mp4" data-label="Searching for a word in a voice memo"></figure>
-      </div>
-    </div>
-
-    <div class="pillar reveal">
-      <div class="pillar-copy">
-        <h2>From other apps</h2>
-        <p>Share a link, a PDF or any other file to Kapcha. It keeps the text of web pages in case they disappear.</p>
-      </div>
-      <div class="pillar-stage pair">
-        <figure class="slot card-slot" data-slot="s05-share.mp4" data-label="Sharing a page from Safari to Kapcha"></figure>
-        <figure class="slot card-slot" data-slot="s09-pdf.mp4" data-label="Finding a word in a PDF and opening its page"></figure>
+        <div class="third-copy">
+          <h2>Search</h2>
+          <p>Kapcha searches your notes and transcripts. It also reads the text in photos and PDFs. It works in English and Japanese.</p>
+        </div>
       </div>
     </div>
 
     <div class="pillar top reveal">
       <h2>Also in Kapcha</h2>
       <ul class="plain-list">
-        <li>Video with a searchable transcript</li>
         <li>Summaries and to-dos from voice memos</li>
         <li>Ask, for questions about your own entries</li>
-        <li>Tags</li>
         <li>Map and calendar</li>
-        <li>Siri, Camera Control and Control Center</li>
+        <li>Camera Control and Control Center</li>
         <li>iCloud sync between your iPhones</li>
         <li>Export of the whole library as files</li>
       </ul>
