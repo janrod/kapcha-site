@@ -771,3 +771,18 @@ p, li, summary { text-wrap: pretty; }
   .phone, .hero-stage:hover .phone { transform: none; }
   .use, .use-media { animation: none !important; }
 }
+
+/* MARK: Open sections: like the hero, everything sits straight on the sky. */
+.page { max-width: var(--page); margin: 0 auto; padding: 0; }
+.page.narrow > * { max-width: 820px; }
+.page.why > .why-quote { max-width: 980px; }
+#why { padding-top: clamp(40px, 8vw, 110px); padding-bottom: clamp(40px, 8vw, 110px); }
+.open .pillar { border-top: 0; padding: clamp(44px, 7vw, 96px) 0; }
+.open .pillar-copy > p:not(.label):not(.footnote), .open .plain-list { color: color-mix(in srgb, var(--ink) 82%, transparent); font-size: clamp(17.5px, 1.5vw, 20px); }
+.open .pillar h2 { font-size: clamp(34px, 4.6vw, 60px); }
+#faq { padding-top: clamp(30px, 5vw, 70px); min-height: 70svh; }
+/* Tall enough to bring the night in before the footer's light text. */
+.get { min-height: 64svh; display: grid; align-content: end; }
+.get .foot { width: 100%; }
+/* The menu stays readable over the night sky too. */
+.nav-bar { background: color-mix(in srgb, var(--surface) 66%, transparent); }
