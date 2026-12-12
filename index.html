@@ -100,6 +100,8 @@
       <div class="pillar-copy">
         <h2>Voice memos</h2>
         <p>Hold the Action Button and talk. Your iPhone writes the transcript while you speak. Tap a word to play the memo from there.</p>
+      </div>
+      <div class="pillar-stage pair">
         <div class="detail" data-demo="transcript">
           <div class="bars tall" data-bars="7" data-peaks="memo" data-h="64" data-seekable aria-label="Waveform: tap to move the place"></div>
           <div class="player-row">
@@ -111,13 +113,11 @@
           <p class="label detail-foot">Voice · 16:27</p>
           <span class="tap-dot" data-tapdot aria-hidden="true"></span>
         </div>
-      </div>
-      <div class="pillar-stage">
         <figure class="slot phone-slot pro-max" data-slot="d01-action-button.mp4" data-label="Holding the Action Button on the Lock Screen"></figure>
       </div>
     </div>
 
-    <div class="pillar flip reveal">
+    <div class="pillar reveal">
       <div class="pillar-copy">
         <h2>Comments</h2>
         <p>You can comment on any entry with text, a photo or a voice memo. I use it for <a href="https://podcasts.apple.com/podcast/id1604218333?i=1000806568682" rel="noopener">podcasts</a>.</p>
@@ -131,20 +131,21 @@
       <div class="pillar-copy">
         <h2>Search</h2>
         <p>Kapcha searches your notes and transcripts. It also reads the text in photos and PDFs. It works in English and Japanese.</p>
-        <figure class="slot card-slot" data-slot="s07-poster.mp4" data-label="Searching for a word on a poster"></figure>
       </div>
-      <div class="pillar-stage">
+      <div class="pillar-stage pair">
+        <figure class="slot card-slot" data-slot="s07-poster.mp4" data-label="Searching for a word on a poster"></figure>
         <figure class="slot phone-slot" data-slot="s03-search.mp4" data-label="Searching for a word in a voice memo"></figure>
       </div>
     </div>
 
-    <div class="pillar flip reveal">
+    <div class="pillar reveal">
       <div class="pillar-copy">
         <h2>From other apps</h2>
         <p>Share a link, a PDF or any other file to Kapcha. It keeps the text of web pages in case they disappear.</p>
       </div>
-      <div class="pillar-stage">
+      <div class="pillar-stage pair">
         <figure class="slot card-slot" data-slot="s05-share.mp4" data-label="Sharing a page from Safari to Kapcha"></figure>
+        <figure class="slot card-slot" data-slot="s09-pdf.mp4" data-label="Finding a word in a PDF and opening its page"></figure>
       </div>
     </div>
 
@@ -190,7 +191,7 @@
       </div>
     </div>
 
-    <div class="pillar flip reveal" id="recorder">
+    <div class="pillar reveal" id="recorder">
       <div class="pillar-copy">
         <h2>Recorder, an experiment</h2>
         <p>I’m making firmware that turns an <a href="https://shop.m5stack.com/products/m5stack-capsule-kit-w-m5stamps3" rel="noopener">M5Stack Capsule</a> into a small voice recorder. Its recordings move into Kapcha when you open the app. You can’t install it yet.</p>
@@ -204,14 +205,16 @@
 
 <!-- MARK: Questions -->
 <section class="band" id="faq" data-sky="dawn">
-  <div class="page open narrow">
-    <header class="sec-head reveal"><h2>Questions</h2></header>
+  <div class="page open">
+   <div class="pillar top">
+    <h2 class="reveal">Questions</h2>
     <div class="faq">
       <details class="reveal"><summary>Which iPhones?</summary><p>Any iPhone with iOS 27. You can start from the Action Button or Camera Control if your iPhone has them. Control Center and the Lock Screen work on every iPhone. Photo descriptions, summaries and Ask need Apple Intelligence.</p></details>
       <details class="reveal"><summary>Which languages?</summary><p>English and Japanese. You can mix both in one memo.</p></details>
       <details class="reveal"><summary>Can I get everything out?</summary><p>Yes. Export a day, a range or the whole library. You get the original files with a JSON file that describes them.</p></details>
       <details class="reveal"><summary>Can I record other people?</summary><p>Some places need everyone’s consent to record a conversation. Check the rules where you are.</p></details>
     </div>
+   </div>
   </div>
 </section>
 
