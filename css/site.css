@@ -431,6 +431,8 @@ h3 { font-family: var(--f-hero); font-stretch: 105%; font-size: clamp(22px, 2.2v
 /* MARK: Pillars */
 .pillar { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(28px, 5vw, 56px) 0; border-top: 1px solid var(--hair); }
 .pillar:first-of-type { border-top: 0; }
+.pillar.top { align-items: start; }
+.pillar.top .pillar-copy { align-content: start; }
 .pillar.flip .pillar-copy { order: 2; }
 .pillar-copy { display: grid; gap: 18px; align-content: center; }
 .pillar-copy > p:not(.label):not(.footnote) { color: var(--ink2); font-size: 17.5px; }
@@ -442,6 +444,9 @@ h3 { font-family: var(--f-hero); font-stretch: 105%; font-size: clamp(22px, 2.2v
 .stat .hero-num { font-size: clamp(30px, 3.4vw, 44px); line-height: 1; }
 .stat .unit { color: var(--ink3); font: 600 16px var(--f-hero); font-stretch: 125%; }
 .stat .label { font-size: 10.5px; }
+.pillar-copy > .detail { margin-top: 12px; }
+.pillar h2 { font-size: clamp(30px, 3.6vw, 46px); }
+.plain-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 17.5px; color: var(--ink2); }
 .kinds { display: flex; flex-wrap: wrap; gap: 8px; }
 .kinds span { font: 500 12px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; padding: 8px 12px; border-radius: 999px; background: var(--surface); }
 .ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--ink2); }
@@ -595,7 +600,7 @@ h3 { font-family: var(--f-hero); font-stretch: 105%; font-size: clamp(22px, 2.2v
 .store span { display: grid; text-align: left; font-weight: 600; font-size: 20px; line-height: 1.1; }
 .store small { font-weight: 400; font-size: 11px; opacity: .8; }
 .foot { max-width: var(--page); margin: clamp(60px, 10vw, 120px) auto 0; padding: 24px 0 32px; border-top: 1px solid rgba(255,255,255,.14); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-#get .foot .label { color: #A3A29B; }
+#get .foot p { color: #A3A29B; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: #F2F1EC; }
 
@@ -701,6 +706,9 @@ p, li, summary { text-wrap: pretty; }
 .photo-slot.filled { box-shadow: 0 40px 70px -30px rgba(10, 10, 30, .5); }
 /* At night the photo steps down with the page, so a light photo doesn't glare. */
 .photo-slot.filled > img { filter: var(--photo); }
+/* A cut of a screen, 4:5. */
+.card-slot { width: min(400px, 100%); height: auto; aspect-ratio: 688 / 870; border-radius: var(--r-card); box-shadow: 0 30px 60px -36px rgba(10, 10, 30, .45); }
+.pillar-copy .card-slot { width: min(320px, 100%); margin-top: 12px; }
 .slot.filled { background: none; }
 .slot.filled > img, .slot.filled > video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
