@@ -844,3 +844,6 @@ p, li, summary { text-wrap: pretty; }
 .get .foot { width: 100%; }
 /* The menu stays readable over the night sky too. */
 .nav-bar { background: color-mix(in srgb, var(--surface) 66%, transparent); }
+/* Where to get it: the beta, said in words next to the button. */
+.beta-note { text-wrap: balance; font-size: 16px; line-height: 1.5; max-width: 27em; color: color-mix(in srgb, var(--ink) 82%, transparent); }
+.get-inner .beta-note { font-size: 19px; color: #F2F1EC; }
