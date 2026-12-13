@@ -5,7 +5,7 @@ The firmware is free software under the GNU General Public License, version 3:
 https://github.com/janrod/kapcha-recorder (source of this exact build: tag v0.8, LICENSE in the repository).
 Copyright (C) 2026 Jan Rod.
 
-The image this page installs (kapcha-recorder-0.8.bin) also contains these parts, each under its own licence.
+The firmware this page installs also contains these parts, each under its own licence.
 
 - Opus audio codec 1.6.1 (via codec-opus by Phil Schatzmann). BSD-3-Clause, text below.
 - M5Unified 0.2.28 and M5GFX 0.2.35 by M5Stack. MIT, text below.
