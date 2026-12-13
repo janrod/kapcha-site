@@ -847,3 +847,8 @@ p, li, summary { text-wrap: pretty; }
 /* Where to get it: the beta, said in words next to the button. */
 .beta-note { text-wrap: balance; font-size: 16px; line-height: 1.5; max-width: 27em; color: color-mix(in srgb, var(--ink) 82%, transparent); }
 .get-inner .beta-note { font-size: 19px; color: #F2F1EC; }
+/* MARK: The recorder page */
+.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; font-size: 18px; line-height: 1.5; color: color-mix(in srgb, var(--ink) 82%, transparent); max-width: 34em; }
+.steps li::marker { font-weight: 600; color: var(--ink); }
+esp-web-install-button { display: block; margin-top: 12px; }
+.install-note { display: block; max-width: 30em; font-size: 16px; line-height: 1.5; padding: 14px 18px; border-radius: 18px; background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--ink); }
