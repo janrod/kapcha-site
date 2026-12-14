@@ -2,13 +2,20 @@
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // A clip goes in as soon as its poster (its first frame, media/posters/) has loaded. Phones don't load video data
+  // before it plays (WebKit, so Safari and Chrome on iPhone alike), and Low Power Mode doesn't play it at all: waiting
+  // for "loadeddata" there left the frame grey. With the poster the frame is filled either way.
   const tryVideo = (src) => new Promise((ok, no) => {
     const v = document.createElement("video");
     Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "auto" });
     v.setAttribute("muted", "");
-    v.addEventListener("loadeddata", () => ok(v), { once: true });
-    v.addEventListener("error", no, { once: true });
-    v.src = src;
+    v.setAttribute("playsinline", "");
+    const poster = src.replace("media/captures/", "media/posters/").replace(/\.mp4$/, ".jpg");
+    tryImage(poster).then(() => { v.poster = poster; v.src = src; ok(v); }, () => {
+      v.addEventListener("loadeddata", () => ok(v), { once: true });
+      v.addEventListener("error", no, { once: true });
+      v.src = src;
+    });
   });
   const tryImage = (src) => new Promise((ok, no) => {
     const i = new Image();
