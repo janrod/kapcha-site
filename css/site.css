@@ -710,7 +710,33 @@ p, li, summary { text-wrap: pretty; }
 .card-slot { width: min(400px, 100%); height: auto; aspect-ratio: 688 / 870; border-radius: var(--r-card); box-shadow: 0 30px 60px -36px rgba(10, 10, 30, .45); }
 .pillar-copy .card-slot { width: min(320px, 100%); margin-top: 12px; }
 .slot.filled { background: none; }
-.slot.filled > img, .slot.filled > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slot.filled > img, .slot.filled > video { width: 100%; height: 100%; object-fit: cover; display: block; animation: slot-in var(--snappy) var(--ease) both; }
+@keyframes slot-in { from { opacity: 0; } }
+/* A clip lies over its still (its first frame) and covers it once it plays. */
+.slot.filled > .still ~ video { position: absolute; inset: 0; animation: none; }
+
+/* Loading (js/slots.js): a ring in a dark glass disc, centred on the frame. It fills with the bytes of the picture,
+   then spins over a clip's poster until the clip plays. It fades in and out, never cuts. */
+.slot-load {
+  position: absolute; inset: 0; z-index: 1; margin: auto; width: 44px; height: 44px; border-radius: 50%; corner-shape: round;
+  display: grid; place-items: center; pointer-events: none;
+  background: rgba(20, 20, 30, .38); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  opacity: 0; transform: scale(.9); transition: opacity var(--fast), transform var(--fast) var(--ease);
+}
+.slot-load.on { opacity: 1; transform: none; }
+/* A phone is taller than the screen: its ring sits in the top quarter, where the first view shows it. */
+.phone-slot > .slot-load { bottom: auto; top: 22%; }
+.slot-load svg { width: 26px; height: 26px; transform: rotate(-90deg); }
+.slot-load circle { fill: none; stroke-width: 3.2; }
+.slot-load .t { stroke: rgba(255, 255, 255, .22); }
+.slot-load .a { stroke: #fff; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 94; transition: stroke-dashoffset 140ms linear; }
+.slot-load.spin .a { stroke-dashoffset: 72; transition: none; }
+.slot-load.spin svg { animation: slot-spin .8s linear infinite; }
+@keyframes slot-spin { to { transform: rotate(270deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .slot-load.spin svg { animation: none; }
+  .slot.filled > img, .slot.filled > video { animation: none; }
+}
 
 /* MARK: Corners: superellipse, like iOS's continuous corners. Where the browser can't draw it, the
    corners stay round. The curve starts further out than a circle's, so the big radii grow to keep the same softness.
