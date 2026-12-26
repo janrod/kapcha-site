@@ -881,6 +881,7 @@ p, li, summary { text-wrap: pretty; }
 .changelog-build { font: 400 13px/1 var(--f-mono); color: var(--ink2); }
 .changelog ul { margin: 8px 0 0; padding-left: 1.1em; }
 .changelog li + li { margin-top: 4px; }
+.changelog-earlier { margin: 14px 0 0; font: 400 13px/1 var(--f-mono); color: var(--ink2); }
 /* MARK: The recorder page */
 .steps { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; font-size: 18px; line-height: 1.5; color: color-mix(in srgb, var(--ink) 82%, transparent); max-width: 34em; }
 .steps li::marker { font-weight: 600; color: var(--ink); }
